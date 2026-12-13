@@ -6,7 +6,11 @@ Guidance for Claude Code (or any AI collaborator) working in this repo.
 
 **Roadmap** (the plan of record, CORE-3.1): "Tab Sandwich Roadmap 2026–27" in Claude Docs, not in this repo (the owner's choice, 2026-10-04); it's updated before scope changes in code. CORE-6.10 covers only docs that describe the code, so this isn't a deviation.
 
-Where things stand (current release and stage, what's waiting on whom, the next step): `PROGRESS.md`, updated in each commit.
+Where things stand (current release and stage, what's waiting on whom, the next step): `PROGRESS.md`, updated in each commit
+(CORE-6.8). The commit a pull request ends with, the release commit above all, writes it for **after the merge**: waiting
+on the merge, the tag and the Store review, then the step after them; never "waiting on the OK to push", which is stale as
+soon as the PR opens. Nothing is committed, and no PR opened, just to bring it up to date: a later fact (the date a
+release went live) goes on the roadmap, and into `PROGRESS.md` with the next real commit.
 
 ## What this is
 
