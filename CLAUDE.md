@@ -263,7 +263,10 @@ finds them — not by CSS class — so tests survive restyling). The
 accessibility scan in `tests/e2e/accessibility.spec.ts` skips only the rules
 in its `KNOWN_GAPS` list (empty since v3.0 — every screen passes every rule,
 color contrast included, in light and dark); never
-add to that list to get a run passing.
+add to that list to get a run passing. `tests/e2e/focus-rings.spec.ts` Tabs through
+every screen and fails when a focus ring is cut off, by a clipping box around it or the
+window's edge (cut-off rings were found by hand in 4.2.1 and 4.2.2); a new screen gets a
+walk of its own there.
 
 **Approved screenshots.** `tests/visual/` compares every screen, in light and
 dark, with its approved picture. Pixels only match on identical rendering, so

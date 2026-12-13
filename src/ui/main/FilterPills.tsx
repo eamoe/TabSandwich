@@ -11,15 +11,17 @@ export function FilterPills(props: {
     colorOf: (category: string) => string;
     onSelect: (key: string) => void;
 }) {
-    // The picked pill is always in view, however it was picked ("Search the archive" picks the last one).
+    // The picked pill is always in view, however it was picked ("Search the archive" picks the last
+    // one), and so is a pill reached with Tab, its focus ring included: Chrome stops once part of it shows.
     const row = useRef<HTMLDivElement>(null);
-    useLayoutEffect(() => {
-        const pill = row.current?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    // `ring`: room kept for the focus ring (2px wide, 2px out).
+    const bringIntoView = (pill: HTMLElement | null | undefined, ring = 0) => {
         if (!pill || !row.current) return;
         const { left, right } = pill.getBoundingClientRect();
         const box = row.current.getBoundingClientRect();
-        if (left < box.left || right > box.right) row.current.scrollLeft += left < box.left ? left - box.left - 12 : right - box.right + 12;
-    }, [props.active]);
+        if (left - ring < box.left || right + ring > box.right) row.current.scrollLeft += left - ring < box.left ? left - box.left - 12 : right - box.right + 12;
+    };
+    useLayoutEffect(() => bringIntoView(row.current?.querySelector<HTMLElement>('[aria-pressed="true"]')), [props.active]);
     return (
         <div ref={row} class={styles.pills} role="group" aria-label={strings.filterLabel}>
             {props.options.map((o) => {
@@ -33,6 +35,7 @@ export function FilterPills(props: {
                         aria-label={o.key === OUTDATED ? strings.outdatedPill(o.count) : o.key === ARCHIVED ? strings.archivedPill(o.count) : label}
                         aria-pressed={o.key === props.active}
                         onClick={() => props.onSelect(o.key)}
+                        onFocus={(e) => e.currentTarget.matches(":focus-visible") && bringIntoView(e.currentTarget, 4)}
                     >
                         {isCategory && <span class={controls.dot} style={{ background: props.colorOf(o.key) }} />}
                         {o.key === OUTDATED && <Icon name="moon" size={12} />}

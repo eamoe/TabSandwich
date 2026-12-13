@@ -47,6 +47,11 @@
     cursor: pointer;
 }
 .navTab:hover { color: var(--ink); border-bottom-color: var(--line); }
+/* Keyboard focus: a rounded ring around the tab's name, so it never frames the underline or reaches
+   the header, and stays a small pill however wide the tab (the library's are). */
+.navTab:focus-visible { outline: none; }
+.navLabel { padding: 5px 10px; border-radius: 8px; }
+.navTab:focus-visible .navLabel { outline: 2px solid var(--accent); }
 .navTab[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
 
 .tab {
@@ -62,9 +67,12 @@
     cursor: pointer;
 }
 .tab:hover { color: var(--ink); }
+/* Keyboard focus: a ring inside the choice, so it never runs over its neighbour or out of the track. */
+.tab:focus-visible { outline-offset: -2px; }
 .tab[aria-selected="true"], .tab[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
 
-.body { overflow-y: auto; min-height: 0; padding: 0 var(--settings-gutter, 12px) 16px; }
+.body { overflow-y: auto; min-height: 0; padding: 0 var(--settings-gutter, 12px) 16px; scroll-padding-block: 6px; }
+/* scroll-padding: a control reached with Tab scrolls into view with room for its focus ring. */
 .body > * { max-width: var(--settings-width, none); }
 .group { padding: 14px 0; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
 .group:last-child { border-bottom: 0; }

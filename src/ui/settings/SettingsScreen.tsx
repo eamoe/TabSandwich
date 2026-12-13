@@ -88,7 +88,7 @@ export function SettingsScreen(props: {
                             moveTab(t.key, step);
                         }}
                     >
-                        {t.label}
+                        <span class={styles.navLabel}>{t.label}</span>
                     </button>
                 ))}
             </div>

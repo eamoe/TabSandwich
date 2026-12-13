@@ -98,7 +98,10 @@
 .actionRow { display: flex; gap: 8px; align-items: center; }
 /* "Add a note" sits on the site's line, as quiet as a link (as do Show and Restore on a page already
    saved); the note opens on its own row above Save. */
-.addNote { border: 0; padding: 0; background: transparent; color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; }
+.addNote { border: 0; padding: 1px 4px; margin: -1px -4px; border-radius: 5px; background: transparent; color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; }
+/* Keyboard focus: a ring inside the link's own room (the padding, taken back by the margin), so it
+   never reaches the title just above or gets cut off by the line's clipping. */
+.addNote:focus-visible { outline-offset: -2px; }
 .addNote:hover { text-decoration: underline; text-underline-offset: 2px; }
 .noteRow { display: flex; }
 /* Adding a link: the category on a row of its own, so a long name (in any language) shows whole;
@@ -139,6 +142,8 @@
 .savedNote { color: var(--accent); font-weight: 600; }
 /* Its words always whole; only the site at the end gives way, with "…", when the line runs out of room. */
 .savedLine { display: flex; align-items: baseline; }
+/* Clipped 2px out from its edges, not at them: Show's and Restore's focus ring reaches 1px past the line. */
+.savedLine { overflow: clip; overflow-clip-margin: 2px; }
 .savedLine > * { flex-shrink: 0; white-space: pre; }
 .savedLine > .savedSite { flex-shrink: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .savedNote svg { margin: -2px 3px -2px 0; vertical-align: -2px; } /* the negative margins keep the line its usual height */
