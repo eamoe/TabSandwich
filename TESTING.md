@@ -1299,6 +1299,10 @@ Restore it afterward with `chrome.storage.local.set = __origSet;` before continu
 - Steps: Tab along the filter pills to the last ones; then Shift+Tab back.
 - Expected: Each pill scrolls fully into view, its ring whole (the last ones used to stay half hidden under the sort button). Clicking a pill scrolls as before.
 
-**TC-339 — A control below the fold scrolls in with its whole ring (P3)**
+**TC-339 — A control below the fold scrolls in with its whole ring (P3)** **[auto]**
 - Steps: In Settings › General, in a short popup, Tab down to **Customize** (the keyboard shortcut).
 - Expected: The page scrolls just enough to show the button and its whole ring (its bottom edge used to be cut off).
+
+**TC-340 — No focus ring is cut off anywhere (P2)** **[auto]**
+- Steps: (The robot test `tests/e2e/focus-rings.spec.ts`.) Tab through every screen from its start until focus comes round again: the popup (a page in the archive, a saved page with an open saved window, selecting, adding a link, nothing saved yet), Settings' four tabs, the side panel, the welcome page, the library, its Settings and its add panel.
+- Expected: At every stop the control shows a focus ring (the search boxes show focus their own way: the box turns plain), and no box around it (a clipped line, a scrolling list, a bar of fixed height) or the window's edge cuts any of it off. A failure names the control, the box and by how much.
