@@ -1,3 +1,4 @@
+import type { Locator, Page } from "@playwright/test";
 import { test, expect, LIBRARY_URL, SIDE_PANEL_URL, WELCOME_URL, waitUntilReady } from "../e2e/fixtures";
 import { answerPermissionPrompt, openSettings, openSiteTab, seedLibrary, tabList } from "../e2e/helpers";
 
@@ -27,6 +28,12 @@ const WINDOW_LIBRARY = [
 ];
 const WINDOW = { id: "w", name: "Toasted Rye" };
 const TODAY = new Date("2026-10-06T12:00:00Z");
+/** Presses Tab from the top of the page until the control has focus, the way a keyboard user reaches it. */
+async function tabTo(page: Page, control: Locator): Promise<void> {
+    await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+    for (let i = 0; i < 40 && !(await control.evaluate((el) => el === document.activeElement)); i++) await page.keyboard.press("Tab");
+    await expect(control).toBeFocused();
+}
 const SETTINGS = {
     categories: ["Work", "Reading", "Travel", "Recipes"],
     categoryColors: { Work: "blue", Reading: "purple", Travel: "teal", Recipes: "coral" },
@@ -173,6 +180,42 @@ for (const colorScheme of ["light", "dark"] as const) {
                 await expect(popup.locator(`button[data-group-name="${WINDOW.name}"]`)).toBeFocused();
                 await popup.mouse.move(0, 599);
                 await expect(popup).toHaveScreenshot(`keyboard-focus-window-${colorScheme}.png`);
+            });
+
+            test("the save card's Restore reached with the keyboard", async ({ context, popup }) => {
+                // The ring sits inside the link, clear of the title above; the line once cut it to two sides.
+                const url = await openSiteTab(context, popup, "Designing calm interfaces");
+                await seedLibrary(popup, [...LIBRARY, { title: "Designing calm interfaces", url, category: "Reading", archivedDaysAgo: 1 }], SETTINGS);
+                await tabTo(popup, popup.getByRole("region", { name: "Current tab" }).getByRole("button", { name: "Restore" }));
+                await popup.mouse.move(0, 599);
+                await expect(popup).toHaveScreenshot(`keyboard-focus-restore-${colorScheme}.png`);
+            });
+
+            test("the selection bar's Move to… reached with the keyboard", async ({ popup }) => {
+                // The bar is the filter row's height exactly; it once cut its controls' rings at the top and bottom.
+                await popup.getByRole("button", { name: "Select tabs" }).click();
+                await popup.getByRole("checkbox", { name: "Q3 Roadmap" }).click();
+                await tabTo(popup, popup.getByRole("navigation", { name: "Selected tabs" }).getByRole("combobox"));
+                await popup.mouse.move(0, 599);
+                await expect(popup).toHaveScreenshot(`keyboard-focus-selecting-${colorScheme}.png`);
+            });
+
+            test("the last filter pill reached with Tab", async ({ popup }) => {
+                // Scrolled fully into view, ring and all: Chrome alone left it half under the sort button.
+                await tabTo(popup, popup.getByRole("button", { name: "Uncategorized", exact: true }));
+                await popup.mouse.move(0, 599);
+                await expect(popup).toHaveScreenshot(`keyboard-focus-pill-${colorScheme}.png`);
+            });
+
+            test("settings: a tab and a choice reached with the keyboard", async ({ popup }) => {
+                // The tab's ring goes round its name, above the underline; a choice's sits inside it,
+                // off its neighbours. They once framed the whole tab, and ran over the next choice.
+                await openSettings(popup);
+                await tabTo(popup, popup.getByRole("tab", { name: "General" }));
+                await popup.mouse.move(0, 599);
+                await expect(popup).toHaveScreenshot(`settings-tab-focus-${colorScheme}.png`);
+                await tabTo(popup, popup.getByRole("button", { name: "Dark" }));
+                await expect(popup).toHaveScreenshot(`settings-choice-focus-${colorScheme}.png`);
             });
         });
 

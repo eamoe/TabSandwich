@@ -23,7 +23,7 @@ Run on the build being released (`dist/`, or the release zip unpacked), about 10
 1. Open the popup from the toolbar icon and with the keyboard shortcut (TC-072) on a real web page, and save it (TC-001). Check its icon shows in the list (or a letter tile for a site Chrome has no icon for, TC-102) and that no request goes to the site for it (TC-105).
 2. Drag to reorder tabs and categories (TC-050, TC-051, TC-159): the row lifts and follows the pointer, the others slide apart smoothly, and Escape puts it back (TC-324); drag one into an open saved window and watch it light up (TC-325); with more tabs than fit, hold a dragged tab at the list's bottom edge and check it scrolls at an even pace (TC-322); confirm drag is off while searching (TC-119).
 3. Watch the animations: rows rise in on open, a saved row drops in and flashes, a deleted row slides away, Save presses and pops and the logo hops; all of it stops with the system's reduce-motion setting (TC-049, TC-192, TC-228).
-4. Full keyboard pass (TC-090 – TC-092, TC-095), watching that every focus ring is whole, the first row's and the library's column headers' included (TC-330 – TC-332).
+4. Full keyboard pass (TC-090 – TC-092, TC-095), watching that every focus ring is whole, the first row's and the library's column headers' included (TC-330 – TC-332), and the save card's links, Settings' tabs and choices, the selection bar and the filter pills (TC-335 – TC-339).
 5. Shortcut display and the **Customize** link (TC-070, TC-071).
 6. Glance at every screen in both themes on your own computer (TC-193): the approved screenshots are Linux renders, so fonts on a Mac or Windows PC look slightly different — check nothing is cut off or crowded.
 7. Save all tabs in a real window: Chrome's permission prompt, allowed and (on another profile) denied (TC-233); saved windows in real Chrome: open all in a new window, drag tabs in, out and around (TC-245).
@@ -1280,3 +1280,25 @@ Restore it afterward with `chrome.storage.local.set = __origSet;` before continu
 - Steps: Open the popup on one of them. Without the "tabs" permission yet, press **Save all N tabs in this window**; then **Restore**; then **Undo** in the toast. Open the popup again (the permission now given) and press **Restore** on the line. In German or Russian too.
 - Expected: Nothing new is saved: the note says "Nothing new to save · N skipped", the reasons on hover naming how many are in your archive, and offers **Restore**. Once the permission is given, the line says straight away "2 open tabs are in your archive · Restore" (on one line, in every language) in place of vanishing. **Restore** brings them back to the list, as the saved window they were archived from (open, to show them), the line says "Restored 2 tabs", and the toast's **Undo** archives them again. When some pages are new too, the line saves those and the note counts the archived ones apart from those already saved.
 
+## 28. Polish (v4.2.2)
+
+**TC-335 — Show and Restore on the save card show their whole focus ring (P2)** **[auto]**
+- Steps: Open the popup on a page saved in your list, then on one in your archive, and Tab to **Show** / **Restore** on the line under the title. In light and dark.
+- Expected: A rounded accent ring round the word, on all four sides (it used to show only its left and right edges), clear of the title above. Enter opens the page in the list / restores it.
+
+**TC-336 — Settings' tab bar and its choices show a tidy focus ring (P2)** **[auto]**
+- Steps: In Settings (the popup's, then the library's), Tab to the tab bar and move along it with ← →; then Tab to Light / Dark / System and Popup / Side panel. In light and dark.
+- Expected: The tab's ring is a small rounded ring round its name, above the underline (it used to be a square box round the whole tab, framing the underline and touching the header), and stays that small in the library's wide tabs. A choice's ring sits inside it, off its neighbours and inside the grey track (it used to run over the next choice).
+
+**TC-337 — The selection bar's controls show their whole focus ring (P2)** **[auto]**
+- Steps: Press **Select tabs**, pick a tab, and Tab through **Select all**, **Move to…**, Archive and ✕. On Archived, through Restore and **Delete for good** too.
+- Expected: Each ring shows on all four sides, as in the filter row the bar replaces (Move to… and Archive used to lose their top and bottom).
+
+**TC-338 — A filter pill reached with Tab comes fully into view (P2)** **[auto]**
+- Preconditions: more categories than fit across the popup.
+- Steps: Tab along the filter pills to the last ones; then Shift+Tab back.
+- Expected: Each pill scrolls fully into view, its ring whole (the last ones used to stay half hidden under the sort button). Clicking a pill scrolls as before.
+
+**TC-339 — A control below the fold scrolls in with its whole ring (P3)**
+- Steps: In Settings › General, in a short popup, Tab down to **Customize** (the keyboard shortcut).
+- Expected: The page scrolls just enough to show the button and its whole ring (its bottom edge used to be cut off).

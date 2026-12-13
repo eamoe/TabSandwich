@@ -1,7 +1,8 @@
 /* In the filter row's place while selecting, at exactly its height (4 + 26 + 8 px), so the popup
    never changes size when selecting starts or stops. Nothing in it may push it wider. */
 .bar { height: 38px; display: flex; align-items: flex-start; flex-shrink: 0; min-width: 0; position: relative; z-index: 2; }
-.main { flex: 1; min-width: 0; height: 26px; margin-top: 4px; display: flex; align-items: center; gap: 6px; padding: 0 6px 0 12px; overflow: hidden; }
+.main { flex: 1; min-width: 0; height: 26px; margin-top: 4px; display: flex; align-items: center; gap: 6px; padding: 0 6px 0 12px; overflow: clip; overflow-clip-margin: 4px; }
+/* Clipped 4px away from its edges, so its controls' focus rings (2px, 2px out) show whole, as in the filter row it replaces. */
 .count { margin: 0; font-size: 12.5px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; flex-shrink: 0; }
 .link {
     flex-shrink: 0;
