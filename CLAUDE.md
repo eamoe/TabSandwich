@@ -371,15 +371,11 @@ animation smoothness, and the manual release pass at the top of
 ## Spec-driven development
 
 This project was rebuilt using GitHub's spec-kit workflow
-(constitution → specify → clarify → plan → tasks → implement). The
-toolkit itself (`.specify/`, `.claude/skills/speckit-*`) lives locally and
-is intentionally not committed to this repo, along with any per-feature
-`specs/<feature>/` output — see `SPEC_KIT_GUIDE.md` (also local-only) for
-the full playbook if you're running a new feature through it. The
-short version if that file isn't present: constitution once, then per
-feature run specify → clarify → plan → tasks → implement, implementing
-and verifying one user story at a time rather than the whole feature at
-once.
+(constitution → specify → clarify → plan → tasks → implement). Its
+toolkit was never committed, and was removed from the working copy on
+17 Dec 2026: it's no longer used. New work follows the development playbook
+named at the top of this file and the roadmap, built and checked one step
+at a time rather than the whole feature at once.
 
 ## Publishing
 
